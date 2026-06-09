@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertex Studio — Agence Digitale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#1e293b;line-height:1.7;background:#fff}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-size:1.4rem;font-weight:800;color:#0f172a;letter-spacing:-.5px}
+.logo span{color:#0d9488}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:.9rem;font-weight:500;color:#475569;transition:color .2s}
+.nav-links a:hover{color:#0d9488}
+.menu-btn{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:#1e293b}
+.hero{padding:140px 0 100px;background:linear-gradient(135deg,#f0fdfa 0%,#f8fafc 50%,#eff6ff 100%)}
+.hero .container{display:flex;align-items:center;gap:60px}
+.hero-text{flex:1}
+.hero-text h1{font-size:3.2rem;font-weight:800;line-height:1.15;color:#0f172a;letter-spacing:-1px;margin-bottom:20px}
+.hero-text p{font-size:1.15rem;color:#475569;margin-bottom:32px;max-width:520px}
+.btn{display:inline-block;padding:14px 32px;border-radius:8px;font-size:.95rem;font-weight:600;transition:all .2s}
+.btn-primary{background:#0d9488;color:#fff}
+.btn-primary:hover{background:#0f766e;transform:translateY(-1px)}
+.btn-outline{border:2px solid #0d9488;color:#0d9488;margin-left:12px}
+.btn-outline:hover{background:#0d9488;color:#fff}
+.hero-img{flex:1;border-radius:16px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.1)}
+.hero-img img{width:100%;height:400px;object-fit:cover}
+section{padding:90px 0}
+.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#0d9488;margin-bottom:12px}
+.section-title{font-size:2.2rem;font-weight:800;color:#0f172a;letter-spacing:-.5px;margin-bottom:16px}
+.section-desc{color:#475569;font-size:1.05rem;max-width:600px;margin-bottom:48px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.service-card{padding:36px 28px;border-radius:14px;border:1px solid #e2e8f0;transition:all .25s}
+.service-card:hover{border-color:#0d9488;box-shadow:0 12px 40px rgba(13,148,136,.1);transform:translateY(-4px)}
+.service-icon{width:52px;height:52px;border-radius:12px;background:#f0fdfa;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px}
+.service-card h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
+.service-card p{color:#64748b;font-size:.92rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.about-img img{width:100%;height:380px;object-fit:cover}
+.about-text h3{font-size:1.3rem;font-weight:700;margin-bottom:14px;color:#0f172a}
+.about-text p{color:#475569;margin-bottom:16px;font-size:.95rem}
+.stats{display:flex;gap:40px;margin-top:28px}
+.stat-num{font-size:2rem;font-weight:800;color:#0d9488}
+.stat-label{font-size:.82rem;color:#64748b}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact-info h3{font-size:1.2rem;font-weight:700;margin-bottom:20px}
+.contact-info p{color:#475569;font-size:.95rem;margin-bottom:8px}
+.contact-info .detail{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:.95rem;color:#475569}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:#334155}
+.form-group input,.form-group textarea{width:100%;padding:12px 16px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:.95rem;transition:border-color .2s}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:#0d9488}
+.form-group textarea{resize:vertical;min-height:120px}
+footer{background:#0f172a;color:#94a3b8;padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer h4{color:#fff;font-size:.95rem;font-weight:700;margin-bottom:16px}
+footer p{font-size:.88rem;line-height:1.8}
+footer a{color:#94a3b8;font-size:.88rem;transition:color .2s}
+footer a:hover{color:#0d9488}
+footer ul li{margin-bottom:10px}
+.footer-bottom{border-top:1px solid #1e293b;padding-top:24px;text-align:center;font-size:.82rem}
+.toast{position:fixed;bottom:30px;right:30px;background:#0d9488;color:#fff;padding:14px 28px;border-radius:8px;font-weight:600;font-size:.9rem;transform:translateY(100px);opacity:0;transition:all .4s;z-index:200}
+.toast.show{transform:translateY(0);opacity:1}
+@media(max-width:900px){
+.hero .container{flex-direction:column;text-align:center}
+.hero-text p{margin-left:auto;margin-right:auto}
+.hero-img{width:100%}
+.btn-outline{margin-left:0;margin-top:12px}
+.services-grid{grid-template-columns:1fr}
+.about-grid{grid-template-columns:1fr}
+.contact-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+.stats{justify-content:center}
+}
+@media(max-width:640px){
+.nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 24px;gap:16px;border-bottom:1px solid #e2e8f0}
+.nav-links.open{display:flex}
+.menu-btn{display:block}
+.hero-text h1{font-size:2.2rem}
+.section-title{font-size:1.7rem}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+<style id="safety">*{opacity:1!important;transform:none!important;visibility:visible!important;animation-delay:0s!important;transition:none!important;}</style></head>
+<body>
+
+<nav>
+<div class="container">
+<a href="#accueil" class="logo">Vertex<span>.</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#accueil">Accueil</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#apropos">À propos</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+</div>
+</nav>
+
+<section class="hero" id="accueil">
+<div class="container">
+<div class="hero-text">
+<p class="section-label">Agence digitale basée à Lyon</p>
+<h1>Transformez vos idées en expériences numériques remarquables</h1>
+<p>Nous concevons des sites web, des applications et des stratégies digitales qui propulsent votre entreprise vers de nouveaux sommets. Résultats mesurables, design soigné, technologie de pointe.</p>
+<a href="#contact" class="btn btn-primary">Démarrer un projet</a>
+<a href="#services" class="btn btn-outline">Nos services</a>
+</div>
+<div class="hero-img">
+<img src="https://picsum.photos/seed/vertex-hero/640/400.jpg" alt="Équipe travaillant sur un projet digital">
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+<p class="section-label">Ce que nous faisons</p>
+<h2 class="section-title">Des services pensés pour votre croissance</h2>
+<p class="section-desc">Chaque projet est unique. Nous adaptons notre expertise à vos objectifs pour créer des solutions digitales qui génèrent des résultats concrets et durables.</p>
+<div class="services-grid">
+<div class="service-card">
+<div class="service-icon">🎨</div>
+<h3>Design UI/UX</h3>
+<p>Nos designers créent des interfaces intuitives et esthétiques centrées sur l'utilisateur. Chaque pixel est pensé pour maximiser l'engagement et la conversion de vos visiteurs en clients fidèles.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">💻</div>
+<h3>Développement Web</h3>
+<p>Sites vitrines, e-commerce, applications web sur mesure : nous développons des solutions performantes avec les technologies modernes (React, Next.js, Node.js) pour une expérience rapide et fiable.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">📈</div>
+<h3>Stratégie Digitale</h3>
+<p>SEO, référencement payant, réseaux sociaux, content marketing : nous élaborons des stratégies data-driven pour augmenter votre visibilité en ligne et atteindre votre audience cible efficacement.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">📱</div>
+<h3>Applications Mobiles</h3>
+<p>Conception et développement d'applications iOS et Android natives ou cross-platform. Nous garantissons des performances optimales et une expérience utilisateur fluide sur tous les appareils.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">🔒</div>
+<h3>Cybersécurité</h3>
+<p>Audit de sécurité, protection des données, conformité RGPD : nous sécurisons vos infrastructures numériques pour protéger votre entreprise et la confiance de vos utilisateurs.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">☁️</div>
+<h3>Cloud & Infra</h3>
+<p>Migration cloud, hébergement optimisé, architecture scalable : nous concevons des infrastructures robustes qui accompagnent la croissance de votre activité sans interruption de service.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="apropos" style="background:#f8fafc">
+<div class="container">
+<div class="about-grid">
+<div class="about-img">
+<img src="https://picsum.photos/seed/vertex-team/640/380.jpg" alt="L'équipe Vertex Studio">
+</div>
+<div class="about-text">
+<p class="section-label">Qui sommes-nous</p>
+<h2 class="section-title">Une équipe passionnée par le digital depuis 2016</h2>
+<h3>Notre mission</h3>
+<p>Vertex Studio est né de la conviction qu'une présence digitale de qualité ne devrait pas être un luxe réservé aux grandes entreprises. Nous accompagnons les PME, les startups et les entrepreneurs ambitieux dans leur transformation numérique avec exigence et bienveillance.</p>
+<h3>Notre approche</h3>
+<p>Nous ne nous contentons pas de livrer des projets. Nous construisons des partenariats durables en comprenant profondément votre métier, vos enjeux et vos utilisateurs. Chaque décision de design ou de développement est guidée par des données et des objectifs mesurables.</p>
+<div class="stats">
+<div>
+<div class="stat-num">150+</div>
+<div class="stat-label">Projets livrés</div>
+</div>
+<div>
+<div class="stat-num">98%</div>
+<div class="stat-label">Clients satisfaits</div>
+</div>
+<div>
+<div class="stat-num">12</div>
+<div class="stat-label">Experts dédiés</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<p class="section-label">Parlons de votre projet</p>
+<h2 class="section-title">Prêt à donner vie à votre idée ?</h2>
+<p class="section-desc">Remplissez le formulaire ci-dessous ou contactez-nous directement. Nous vous répondons sous 24 heures ouvrées avec une première analyse gratuite de votre besoin.</p>
+<div class="contact-grid">
+<div class="contact-info">
+<h3>Nos coordonnées</h3>
+<div class="detail">📍 28 Rue de la République, 69002 Lyon</div>
+<div class="detail">📞 04 72 10 25 30</div>
+<div class="detail">✉️ contact@vertex-studio.fr</div>
+<div class="detail">🕐 Lun–Ven : 9h00–18h00</div>
+<h3 style="margin-top:32px">Suivez-nous</h3>
+<p>Retrouvez nos actualités, nos coulisses et nos conseils digitaux sur nos réseaux sociaux.</p>
+<div style="display:flex;gap:16px;margin-top:12px">
+<a href="#" style="font-weight:600;color:#0d9488">LinkedIn</a>
+<a href="#" style="font-weight:600;color:#0d9488">Twitter</a>
+<a href="#" style="font-weight:600;color:#0d9488">Instagram</a>
+</div>
+</div>
+<form id="contactForm">
+<div class="form-group">
+<label for="nom">Nom complet</label>
+<input type="text" id="nom" placeholder="Jean Dupont" required>
+</div>
+<div class="form-group">
+<label for="email">Adresse e-mail</label>
+<input type="email" id="email" placeholder="jean@exemple.fr" required>
+</div>
+<div class="form-group">
+<label for="sujet">Sujet</label>
+<input type="text" id="sujet" placeholder="Création de site e-commerce" required>
+</div>
+<div class="form-group">
+<label for="message">Votre message</label>
+<textarea id="message" placeholder="Décrivez votre projet, vos objectifs et vos contraintes..." required></textarea>
+</div>
+<button type="submit" class="btn btn-primary" style="width:100%;text-align:center">Envoyer le message</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<h4>Vertex Studio</h4>
+<p>Agence digitale créative basée à Lyon. Nous transformons vos ambitions numériques en réalités mesurables depuis 2016. Design, développement, stratégie : un interlocuteur unique pour tous vos besoins digitaux.</p>
+</div>
+<div>
+<h4>Navigation</h4>
+<ul>
+<li><a href="#accueil">Accueil</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#apropos">À propos</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4>Services</h4>
+<ul>
+<li><a href="#services">Design UI/UX</a></li>
+<li><a href="#services">Développement Web</a></li>
+<li><a href="#services">Stratégie Digitale</a></li>
+<li><a href="#services">Applications Mobiles</a></li>
+</ul>
+</div>
+<div>
+<h4>Contact</h4>
+<ul>
+<li>28 Rue de la République</li>
+<li>69002 Lyon, France</li>
+<li>04 72 10 25 30</li>
+<li>contact@vertex-studio.fr</li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2024 Vertex Studio. Tous droits réservés. SIRET 842 715 369 00012 — TVA intracommunautaire FR 84 842715369</p>
+</div>
+</div>
+</footer>
+
+<div class="toast" id="toast">Message envoyé avec succès !</div>
+
+<script>
+document.getElementById('menuBtn').addEventListener('click', function() {
+document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(function(link) {
+link.addEventListener('click', function() {
+document.getElementById('navLinks').classList.remove('open');
+});
+});
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+anchor.addEventListener('click', function(e) {
+e.preventDefault();
+var target = document.querySelector(this.getAttribute('href'));
+if (target) {
+var offset = 72;
+var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+window.scrollTo({ top: top, behavior: 'smooth' });
+}
+});
+});
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+e.preventDefault();
+var toast = document.getElementById('toast');
+toast.classList.add('show');
+this.reset();
+setTimeout(function() { toast.classList.remove('show'); }, 3000);
+});
+</script>
+</body>
+</html>
